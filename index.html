@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宜蘭聖誕輕旅行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   旅行資料區：之後更新住宿、行程、清單，只要改這一段。
+   ・sample: true  → 畫面顯示「範例」標籤；換成真實資料後刪掉即可
+   ・文字裡的「（範例）」代表該欄位是暫定值
+   ・go：前往這一站的交通。mode 可用 car（開車）/ walk（步行）/ train（火車）
+         min=分鐘、km=公里、walk=下車後步行分鐘
+   ・type：sight 景點 / food 美食 / shop 購物 / stay 住宿 / base 出發・抵達
+   ===================================================================== */
+window.TRIP_DATA = {
+  title: "宜蘭聖誕輕旅行",
+  subtitle: "礁溪溫泉・蘭陽平原・三天兩夜",
+  start: "2026-12-25T08:30:00+08:00",
+  end: "2026-12-27T17:00:00+08:00",
+  people: 5,
+  coords: { lat: 24.83, lon: 121.77 },                      // 天氣預報用（礁溪）
+  transport: {
+    mode: "自行開車",
+    go: "台北 08:30 出發，國道 5 號；連假雪隧車多，預留 1.5 小時",
+    back: "12/27 15:00 由羅東上國道 5 號回台北，17:30 在台北吃晚餐"
+  },
+  stays: [{
+    id: "mumulin",
+    name: "MUMULIN 沐沐林｜宜蘭礁溪 Villa",
+    address: "宜蘭縣礁溪鄉玉田村踏踏六路100號",
+    phone: "0910-996-990",
+    station: "礁溪車站",
+    stationWalk: "不建議步行，開車約 10 分鐘（範例）",
+    checkin: "15:00",
+    checkout: "11:00",
+    nights: "12/25、12/26 兩晚",
+    parking: "園區內停車（範例，入住前向管家確認）",
+    features: "包棟五房・戲水池・SPA 池・籃球場・卡拉 OK・電動麻將桌・飲料無限暢飲",
+    contact: "官方 LINE：@mumulin",
+    map: "MUMULIN 沐沐林 宜蘭礁溪 Villa"
+  }],
+  days: [
+    {
+      date: "2026-12-25", dow: "五", title: "海景・礁溪・聖誕夜", stay: "mumulin",
+      weather: { icon: "cloud", hi: 19, lo: 14, rain: 50 },
+      plans: {
+        sunny: [
+          { id: "d1-depart", time: "08:30", type: "base", name: "台北出發", note: "連假雪隧車多，預留 1.5 小時" },
+          { id: "d1-nine", time: "10:00", type: "food", name: "九號咖啡外澳館", map: "九號咖啡 外澳館",
+            go: { mode: "car", min: 90, note: "國道 5 號（含塞車）" },
+            cuisine: "海景咖啡・早午餐", dish: "海景早午餐", budget: "依點餐（三間咖啡廳合計每人約 NT$1,000）",
+            booking: "（範例）出發前確認是否可訂位", hours: "外澳沙灘旁，台 2 線濱海公路上",
+            note: "三角形黃色建築，金色拱門可把龜山島拍進照片" },
+          { id: "d1-ninja", time: "11:45", type: "sight", must: true, name: "宜蘭忍者村", map: "宜蘭忍者村 礁溪",
+            go: { mode: "car", min: 25, note: "（範例）" },
+            stay: "闖關約 1.5 小時", info: "假日票 NT$220；龍潭湖旁，有停車場", note: "十關忍術闖關，完成後憑票根換手裏劍" },
+          { id: "d1-nikko", time: "13:45", type: "food", name: "日光山茶屋", map: "日光山茶屋 礁溪",
+            go: { mode: "car", min: 15, note: "（範例）" },
+            cuisine: "日式茶屋・下午茶", dish: "普洱等自家茶品、茶點", budget: "依點餐",
+            booking: "可線上預約，建議先訂", hours: "下午茶兼當午餐；礁溪鄉興農路322巷6號" },
+          { id: "d1-checkin", time: "15:30", type: "stay", name: "入住沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
+            go: { mode: "car", min: 10, note: "（範例）" },
+            info: "入住 15:00 起", note: "休息" },
+          { id: "d1-duck", time: "17:30", type: "food", must: true, name: "蘭城晶英 紅樓中餐廳", map: "蘭城晶英酒店 紅樓中餐廳",
+            go: { mode: "car", min: 17, note: "17:10 出發" },
+            cuisine: "中餐・聖誕晚餐", dish: "櫻桃霸王鴨五吃", budget: "櫻桃鴨套餐 NT$5,800＋10% 服務費（每人約 NT$1,276）",
+            booking: "電話 03-910-1011，每桌訂金 NT$1,000", hours: "宜蘭市民權路二段36號 6 樓" },
+          { id: "d1-lantern", time: "19:45", type: "sight", name: "礁溪溫泉燈花季", map: "湯圍溝溫泉公園",
+            go: { mode: "car", min: 20, note: "（範例）" },
+            stay: "約 1 小時", info: "溫泉街看燈・湯圍溝泡腳", note: "帶小毛巾擦腳" },
+          { id: "d1-back", time: "21:00", type: "stay", name: "回沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
+            go: { mode: "car", min: 10, note: "（範例）" },
+            info: "第一晚", note: "大螢幕續攤" }
+        ],
+      }
+    },
+    {
+      date: "2026-12-26", dow: "六", title: "酒廠・白狐狸・溫泉・派對", stay: "mumulin",
+      weather: { icon: "rain", hi: 18, lo: 14, rain: 60 },
+      plans: {
+        sunny: [
+          { id: "d2-depart", time: "10:00", type: "base", name: "從沐沐林出發", note: "往員山約 20 分鐘" },
+          { id: "d2-kavalan", time: "10:20", type: "sight", must: true, name: "噶瑪蘭威士忌酒廠", map: "金車噶瑪蘭威士忌酒廠",
+            go: { mode: "car", min: 20 },
+            stay: "約 1 小時 20 分", info: "參觀免費；品飲 3 款 NT$800（自選）", note: "20 週年特展・威士忌 DIY" },
+          { id: "d2-wander", time: "11:45", type: "sight", must: true, name: "遛遛三星", map: "遛遛三星 Wander Space",
+            go: { mode: "car", min: 25, note: "（範例）" },
+            stay: "約 3 小時（含園區午餐）", info: "門票 NT$250＋狐狸村 NT$399", note: "白狐狸互動" },
+          { id: "d2-qingshui", time: "14:45", type: "sight", name: "清水地熱公園", map: "清水地熱公園",
+            go: { mode: "car", min: 20, note: "（範例）" },
+            stay: "約 1.5 小時", info: "免門票；停車 NT$50／車，食材另計", note: "煮溫泉蛋・泡腳；17:00 關門" },
+          { id: "d2-luodong", time: "17:30", type: "food", name: "羅東夜市", map: "羅東夜市",
+            go: { mode: "car", min: 30, walk: 8, note: "（範例）" },
+            cuisine: "夜市小吃", dish: "小吃自由吃", budget: "自由吃",
+            booking: "不需訂位；早點到比較好停車", hours: "晚餐吃夜市" },
+          { id: "d2-party", time: "20:00", type: "party", name: "聖誕派對之夜", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
+            go: { mode: "car", min: 30, note: "回沐沐林（範例）" },
+            info: "回沐沐林", note: "Dress code：紅・綠・白，或穿聖誕毛衣、戴聖誕帽" }
+        ],
+      }
+    },
+    {
+      date: "2026-12-27", dow: "日", title: "慢步調・拍照・回台北", stay: "mumulin",
+      weather: { icon: "cloud", hi: 19, lo: 15, rain: 40 },
+      plans: {
+        sunny: [
+          { id: "d3-checkout", time: "11:00", type: "stay", name: "沐沐林退房", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
+            info: "退房 11:00", note: "收好行李、確認東西沒落下" },
+          { id: "d3-blossom", time: "11:15", type: "food", name: "蒔花咖啡", map: "蒔花咖啡 DailyBlossom Cafe 礁溪",
+            go: { mode: "car", min: 10, note: "（範例）" },
+            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡", budget: "依點餐；只收現金",
+            booking: "不接訂位，早點到", hours: "礁溪鄉十六結路23之17號", note: "田園中的白色建築，適合拍照" },
+          { id: "d3-hertifa", time: "13:15", type: "sight", name: "赫蒂法莊園", map: "赫蒂法莊園",
+            go: { mode: "car", min: 30 },
+            stay: "約 1.5 小時", info: "門票 NT$250，可全額折抵園內消費（如咖啡）；五結鄉五濱路一段40號", note: "空中城堡・生命之樹鏡池" },
+          { id: "d3-hwy", time: "15:00", type: "base", name: "羅東上國五回台北", note: "假日回程車多，出發前查路況",
+            go: { mode: "car", min: 15, note: "到羅東交流道（範例）" } },
+          { id: "d3-dinner", time: "17:30", type: "food", name: "台北晚餐", map: "",
+            go: { mode: "car", min: 150, note: "國道 5 號（含塞車，範例）" },
+            cuisine: "（未定）", budget: "依點餐" }
+        ],
+      }
+    }
+  ],
+  costs: [
+    ["蘭城晶英 紅樓", "櫻桃鴨套餐 5,800＋10% 服務費", "約 1,276", "6,380"],
+    ["遛遛三星", "門票 250＋狐狸村 399", "649", "3,245"],
+    ["宜蘭忍者村", "假日票", "220", "1,100"],
+    ["赫蒂法莊園", "門票可全額折抵園內消費", "250", "1,250"],
+    ["噶瑪蘭酒廠", "參觀免費・品飲 3 款 800 元（自選）", "0", "0"],
+    ["清水地熱", "免門票・停車 50 元／車・食材另計", "—", "50"],
+    ["九號咖啡・日光山茶屋・蒔花咖啡", "依點餐", "約 1,000", "約 5,000"],
+    ["羅東夜市", "小吃自由吃", "—", "—"]
+  ],
+  costTotal: ["約 3,395", "約 17,025"],
+  bookings: "要預約：晶英 03-910-1011（每桌訂金 1,000）・狐狸村線上預約 12/26 中午場",
+  tips: ["聖誕派對服裝別忘了（紅・綠・白）"]   // 固定提醒；天氣相關提醒會依預報自動產生
+};</script>
+<style>
+/* VOICE  日系旅遊手帳：溫柔、清爽，帶一點聖誕的金與紅
+   IDEA   一本攤開的旅行手帳：紙膠帶標題、日期印章、時間軸頁
+   PICTURE 原創 SVG：戴聖誕帽在礁溪溫泉泡湯的水豚，背景龜山島、蘭陽平原、三星蔥與聖誕樹
+   COLOUR 生成白紙面、常磐綠框線與選取、緋紅與金箔點綴、墨色文字
+   TYPE   思源黑體（Noto Sans TC）900 標題、400/500 內文 16px 以上；LAYOUT 手機單欄，最寬 720px */
+:root{color-scheme:light dark;--red:#A8322D;--green:#1F4D3A;--gold:#C9A227;--bg:light-dark(#F4EFE2,#161917);--card:light-dark(#FFFFFF,#212522);--ink:light-dark(#2B2B2B,#EDE7D8);--muted:light-dark(#5E5A50,#B5AF9F);--line:light-dark(#1F4D3A,#6FA58C);--sel:light-dark(#1F4D3A,#2E6A51);--selink:#F4EFE2;--sight:light-dark(#E4EEF0,#1C2F35);--food:light-dark(#F6EAC6,#372F1C);--shop:light-dark(#F4E0DC,#3A2522);--base:light-dark(#ECE7DA,#2A2925);--tape:light-dark(#E9D9A4,#4A4128);--soft:light-dark(#E7E0CF,#2C302C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.tag{display:inline-block;font-size:14px;line-height:1.4;padding:2px 8px;border-radius:999px;font-weight:500;white-space:nowrap}
+.tag.sample{border:1px dashed var(--muted);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="15" r="1.4" fill="currentColor"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5l1.6 1.6L8.5 5M4 13l1.6 1.6L8.5 11.5M4 19.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13.5h8.5M11.5 20h8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M3 16h18v2H3zM4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="18.5" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="M13 8l-3 4 3 3-1 6M10 12l-3 1M13 8l3 4 3 1M13 15l3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11h14M8 21l2-4M16 21l-2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#C9A227"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.6" fill="#C9A227"/><path d="M7 19h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 19z" fill="#9FB4AA"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 15z" fill="#8FA69C"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3" stroke="#4F7F96" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<style>
+.hero{padding-top:12px}
+.art{display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid var(--line);background:#DCE8E4}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+.steam{animation:rise 4.5s ease-in-out infinite;opacity:0}
+.steam.s2{animation-delay:1.5s}.steam.s3{animation-delay:3s}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 4s ease-out infinite;opacity:0}
+.ripple.r2{animation-delay:1.3s}.ripple.r3{animation-delay:2.6s}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.6s ease-in-out infinite}
+.twinkle.t2{animation-delay:1.2s}.twinkle.t3{animation-delay:2.4s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes ripple{0%{opacity:.8;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.ttl{margin:18px 0 4px;font-size:clamp(32px,8vw,44px);line-height:1.1;font-weight:900;color:var(--green);text-wrap:balance;letter-spacing:.02em}
+:root[data-theme=dark] .ttl{color:#8CC3A6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl{color:#8CC3A6}}
+.sub{margin:0;color:var(--muted);font-size:16px}
+.stamp{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:4px 12px;border:1.5px solid var(--red);color:var(--red);border-radius:8px;font-weight:700;transform:rotate(-1.5deg)}
+</style>
+<div class="wrap">
+<header class="hero">
+  <svg class="art" viewBox="0 0 360 230" role="img" aria-label="戴聖誕帽的水豚在礁溪溫泉泡湯，背景有龜山島、蘭陽平原稻田、三星蔥與聖誕樹">
+    <rect width="360" height="230" fill="#DCE8E4"/>
+    <g fill="#C9A227">
+      <path class="twinkle" d="M42 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+      <path class="twinkle t2" d="M232 18l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/>
+      <path class="twinkle t3" d="M150 40l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z"/>
+    </g>
+    <rect y="88" width="360" height="22" fill="#9CC0C2"/>
+    <path d="M0 108V66l34-16 30 14 36-24 44 30 30-8 46 46z" fill="#A9C2AE"/>
+    <path d="M0 108V82l40-12 34 10 40-14 46 22 40 20z" fill="#8FAE98"/>
+    <path d="M258 101q8-8 14-7 4-7 10-5l4 3q12-20 26-15 16 6 24 24z" fill="#4E7A66"/>
+    <path d="M300 82q6-3 11 0" stroke="#3B6352" stroke-width="2" fill="none"/>
+    <defs><pattern id="paddy" width="40" height="12" patternUnits="userSpaceOnUse">
+      <rect width="40" height="12" fill="#D6E3D3"/><rect x="2" y="2" width="36" height="8" fill="#E5EDE3"/>
+      <path d="M0 11.5h40M39.5 0v12" stroke="#A8BE9B" stroke-width="1"/></pattern></defs>
+    <rect y="106" width="360" height="66" fill="url(#paddy)"/>
+    <path d="M0 148c80-12 140 12 220-2s110-8 140-2v12c-40-4-100 2-140 2-80 12-140-8-220 4z" fill="#A9CBCB"/>
+    <g fill="none" stroke="#F4EFE2" stroke-width="1.4">
+      <ellipse class="ripple" cx="70" cy="153" rx="12" ry="2"/>
+      <ellipse class="ripple r2" cx="190" cy="152" rx="12" ry="2"/>
+      <ellipse class="ripple r3" cx="300" cy="148" rx="10" ry="1.8"/>
+    </g>
+    <path d="M0 172h360v58H0z" fill="#E7DDC4"/>
+    <!-- 三星蔥 -->
+    <g>
+      <path d="M26 206c-2-24-8-40-14-54M32 206c0-26 2-44 6-58M38 206c2-22 10-38 18-48M30 206c-4-20-14-30-22-36" stroke="#5F8F4E" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <path d="M24 196h18v14H24z" fill="#F4EFE2"/><path d="M23 198h20" stroke="#A8322D" stroke-width="3"/>
+      <path d="M50 208c0-18 4-30 10-40M56 208c2-16 8-26 16-32" stroke="#6E9C5B" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M48 200h12v10H48z" fill="#F4EFE2"/>
+    </g>
+    <!-- 溫泉池 -->
+    <ellipse cx="160" cy="203" rx="82" ry="22" fill="#7F786B"/>
+    <ellipse cx="160" cy="200" rx="74" ry="18" fill="#BFDCD8"/>
+    <g fill="#FFFFFF">
+      <path class="steam" d="M120 168c-5-7 5-12 0-19s5-12 0-18" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="steam s2" d="M176 172c-5-7 5-12 0-19s5-12 0-18" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="steam s3" d="M208 176c-5-7 5-12 0-19s5-12 0-18" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 水豚 -->
+    <ellipse cx="172" cy="197" rx="40" ry="17" fill="#A26E3E"/>
+    <ellipse cx="132" cy="186" rx="24" ry="17" fill="#A26E3E" transform="rotate(-8 132 186)"/>
+    <rect x="106" y="181" width="20" height="17" rx="8" fill="#8A5A31"/>
+    <ellipse cx="145" cy="171" rx="5" ry="4" fill="#7A4F2B"/>
+    <circle cx="130" cy="180" r="2.4" fill="#2B2B2B"/>
+    <path d="M110 187h4" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M118 175q8-26 30-24 12 1 18 12-14-4-24 6z" fill="#A8322D"/>
+    <path d="M116 176q16-10 34-6" stroke="#F4EFE2" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="168" cy="164" r="5.5" fill="#F4EFE2"/>
+    <path d="M86 202q74-12 148 0v12q-74 10-148 0z" fill="#BFDCD8"/>
+    <path d="M104 204h22M150 206h28M194 203h18" stroke="#F4EFE2" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="206" cy="196" r="6" fill="#C9A227"/><path d="M206 190v-2" stroke="#1F4D3A" stroke-width="1.6"/>
+    <g fill="#968E7F"><ellipse cx="92" cy="212" rx="10" ry="6"/><ellipse cx="230" cy="210" rx="11" ry="6"/><ellipse cx="160" cy="224" rx="14" ry="5"/></g>
+    <!-- 聖誕樹 -->
+    <g class="tree">
+      <rect x="301" y="196" width="10" height="14" fill="#7A4F2B"/>
+      <path d="M306 128l26 34h-52z" fill="#1F4D3A"/>
+      <path d="M306 146l31 36h-62z" fill="#1F4D3A"/>
+      <path d="M306 164l36 36h-72z" fill="#25593F"/>
+      <path d="M306 116l3.6 7.2 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#C9A227"/>
+      <g><circle cx="296" cy="158" r="3" fill="#A8322D"/><circle cx="316" cy="170" r="3" fill="#C9A227"/><circle cx="292" cy="188" r="3" fill="#C9A227"/><circle cx="322" cy="192" r="3" fill="#A8322D"/><circle cx="306" cy="180" r="3" fill="#F4EFE2"/></g>
+      <path d="M286 168q20 8 40-2M280 190q26 8 52-2" stroke="#C9A227" stroke-width="1.4" fill="none"/>
+    </g>
+    <rect x="262" y="198" width="18" height="14" rx="2" fill="#A8322D"/><path d="M271 198v14M262 205h18" stroke="#C9A227" stroke-width="2.4"/>
+    <rect x="322" y="202" width="14" height="10" rx="2" fill="#C9A227"/><path d="M329 202v10" stroke="#A8322D" stroke-width="2.4"/>
+  </svg>
+  <h1 class="ttl" id="ttl">宜蘭聖誕輕旅行</h1>
+  <p class="sub" id="sub">礁溪溫泉・蘭陽平原・三天兩夜</p>
+  <div class="stamp">2026.12.25（五）– 12.27（日）・5 人</div>
+</header>
+
+<style>
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 18px}
+.nav button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+.nav svg{width:26px;height:26px;color:var(--red)}
+.nav button[aria-current=page]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.nav button[aria-current=page] svg{color:var(--gold)}
+.sec-h{display:inline-block;margin:6px 0 14px;padding:4px 14px 4px 12px;background:var(--tape);font-size:22px;font-weight:900;line-height:1.4;transform:rotate(-1deg);clip-path:polygon(0 4%,3% 0,97% 6%,100% 0,99% 100%,96% 94%,4% 100%,1% 94%)}
+.back{display:flex;width:100%;min-height:56px;margin-top:28px;align-items:center;justify-content:center;gap:8px;background:transparent;border:1.5px dashed var(--line);border-radius:16px;font-weight:700;color:var(--line)}
+</style>
+<nav class="nav" id="menu" aria-label="主選單">
+  <button data-go="overview"><svg><use href="#i-home"/></svg>總覽</button>
+  <button data-go="days"><svg><use href="#i-cal"/></svg>每日行程</button>
+  <button data-go="stay"><svg><use href="#i-bed"/></svg>住宿速查</button>
+</nav>
+
+<style>
+.count{padding:20px;text-align:center}
+.count .lab{margin:0;color:var(--muted);font-weight:500}
+.count .big{display:flex;justify-content:center;gap:14px;margin:6px 0;flex-wrap:wrap}
+.count .big b{display:block;font-size:clamp(40px,11vw,56px);line-height:1.05;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+.count .big span{font-size:14px;color:var(--muted)}
+.count .msg{font-size:20px;font-weight:700;margin:6px 0 0}
+.next{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:12px;text-align:left}
+.next b{color:var(--green)}
+:root[data-theme=dark] .next b{color:#8CC3A6}
+.wx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.wx3 .card{padding:12px 8px;text-align:center}
+.wx3 svg{width:34px;height:34px}
+.wx3 .d{font-weight:700}
+.wx3 .t{font-size:18px;font-weight:700;white-space:nowrap}
+.wx3 .r{font-size:14px;color:var(--muted)}
+.facts{margin-top:14px;padding:4px 16px}
+.facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px dashed var(--soft)}
+.facts div:last-child{border:0}
+.facts dt{color:var(--muted);font-weight:500}.facts dd{margin:0;white-space:pre-line}
+.note{font-size:14px;color:var(--muted);margin:10px 2px 0}
+</style>
+<main>
+<section id="overview" hidden>
+  <h2 class="sec-h">旅行總覽</h2>
+  <div class="card count" id="count"></div>
+  <div class="wx3" id="wx3"></div>
+  <p class="note" id="wxsrc"></p>
+  <dl class="card facts" id="facts"></dl>
+  <button class="back" data-back>↑ 回主選單</button>
+</section>
+
+<style>
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tabs3 button{min-height:72px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;line-height:1.3;padding:6px 4px}
+.tabs3 b{display:block;font-size:18px}
+.tabs3 small{font-size:14px;color:var(--muted)}
+.tabs3 button[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.tabs3 button[aria-pressed=true] small{color:#D9E6DC}
+.dtitle{margin:14px 0 8px;font-size:20px;font-weight:900}
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.sum .card{overflow:hidden}
+.sum-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px;background:none;border:0;text-align:left}
+.sum-row svg.w{width:28px;height:28px;flex:none}
+.sum-row .t{font-weight:700;white-space:nowrap}
+.sum-row .h{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.sum-row .chev{transition:transform .2s;flex:none}
+.sum-row[aria-expanded=true] .chev{transform:rotate(180deg)}
+.sum-more{padding:0 14px 12px;border-top:1px dashed var(--soft)}
+.sum-more p{margin:10px 0 0}
+.sum-more .k{color:var(--muted);font-size:14px;display:block}
+.mapbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--line);text-decoration:none;font-weight:700;background:var(--card);white-space:nowrap}
+.mapbtn svg{width:18px;height:18px}
+.prog{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:right}
+</style>
+<section id="days" hidden>
+  <h2 class="sec-h">每日行程</h2>
+  <div class="tabs3" id="daytabs" role="group" aria-label="選擇日期"></div>
+  <h3 class="dtitle" id="dtitle"></h3>
+  <div class="sum" id="sum"></div>
+  <p class="prog" id="prog"></p>
+
+<style>
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px}
+.it .tm{font-weight:900;font-size:18px;color:var(--red);padding-top:12px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ic{padding:12px 14px;border-radius:16px;border:1.5px solid var(--line)}
+.ic.party{background:#A8322D;color:#fff;border-color:#A8322D}.ic.party dt,.ic.party .nt{color:#F4E3C0}.ic.party .chk{color:var(--ink)}.k-party{background:#C9A227;color:#2B2B2B}
+.ic.sight{background:var(--sight)}.ic.food{background:var(--food)}.ic.shop{background:var(--shop)}.ic.stay,.ic.base{background:var(--base)}
+.ic .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.k-sight{background:#3E7487;color:#fff}.k-food{background:#9A7A16;color:#fff}.k-shop{background:#A04F68;color:#fff}.k-stay,.k-base{background:#6B675C;color:#fff}
+.must{background:var(--red);color:#fff}
+.ic h4{margin:6px 0 4px;font-size:19px;line-height:1.35}
+.ic dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);column-gap:8px;row-gap:2px}
+.ic dt{color:var(--muted);font-size:15px}.ic dd{margin:0}
+.ic .nt{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.ic .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.chk .bx{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff}
+.chk[aria-pressed=true] .bx{background:var(--green);border-color:var(--green)}
+.it.done .ic{opacity:.6}.it.done h4{text-decoration:line-through}
+.mv{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;margin:2px 0}
+.mv .ln{justify-self:end;width:2px;margin-right:12px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px)}
+.mv .tx{display:flex;align-items:center;gap:8px;padding:8px 0;color:var(--muted);font-size:15px}
+.mv svg{width:20px;height:20px;color:var(--green);flex:none}
+:root[data-theme=dark] .mv svg{color:#8CC3A6}
+.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+</style>
+  <ol class="tl" id="tl"></ol>
+
+  <button class="back" data-back>↑ 回主選單</button>
+</section>
+
+
+<style>
+.stay{padding:16px}
+.stay h3{margin:0 0 4px;font-size:20px;line-height:1.35}
+.stay .addr{margin:0 0 10px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.kv div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.kv span{display:block;font-size:14px;color:var(--muted)}
+.kv b{font-size:18px}
+.kv .wide{grid-column:1/-1}.kv .wide b{font-size:16px;font-weight:500}
+.btot{font-size:clamp(32px,9vw,44px);font-weight:900;color:var(--red);line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
+.brow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:8px 0}
+.brow .bar{height:14px}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct{width:100%;border-collapse:collapse}.ct td{padding:9px 0;border-bottom:1px dashed var(--soft);vertical-align:top}.ct small{display:block;color:var(--muted);font-size:14px}.ct .n{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}.ct .sum td{color:var(--red);font-weight:900;border:0}
+.sub-h{margin:16px 0 4px;font-size:16px;color:var(--muted);font-weight:700}
+</style>
+<section id="stay" hidden>
+  <h2 class="sec-h">住宿速查</h2>
+  <div id="staylist"></div>
+  <div class="card stay" style="margin-top:14px" id="trans"></div>
+  <div class="card stay" style="margin-top:14px" id="costs"></div>
+  <button class="back" data-back>↑ 回主選單</button>
+</section>
+</main>
+<p class="note" style="text-align:center;margin-top:24px">標示「範例」或「（範例）」的內容為暫定資料，出發前請再確認。</p>
+</div>
+
+<script>
+{
+const D = window.TRIP_DATA;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const money = n => 'NT$' + Math.round(n || 0).toLocaleString('zh-TW');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- 狀態（完成勾選存在各自手機） ---------- */
+const ui = { view: 'overview', day: 0, open: false };
+const done = LS.get('yl-done', {});
+
+/* ---------- 時間 ---------- */
+const START = Date.parse(D.start), END = Date.parse(D.end);
+function tpNow() {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return { date: `${g('year')}-${g('month')}-${g('day')}`, hm: `${g('hour')}:${g('minute')}` };
+}
+const todayIdx = () => D.days.findIndex(d => d.date === tpNow().date);
+const plan = i => D.days[i].plans.sunny;
+const md = date => { const [, m, d] = date.split('-'); return `${+m}/${+d}`; };
+
+/* ---------- 天氣 ---------- */
+const live = {}; let liveSrc = '';
+function outfit(w) {
+  let s = w.hi <= 16 ? '厚外套＋毛衣，注意保暖' : w.hi <= 21 ? '長袖＋防風外套' : '薄長袖，早晚加件外套';
+  if (w.rain >= 50) s += '；帶折傘、穿防水鞋'; else if (w.rain >= 30) s += '；包包放把折傘';
+  return s;
+}
+function wx(i) {
+  const base = D.days[i].weather, l = live[D.days[i].date];
+  const w = l ? { ...base, ...l, sample: false } : { ...base };
+  w.outfit = w.outfit || outfit(w);
+  return w;
+}
+function codeIcon(c) { return c >= 51 ? 'rain' : c >= 2 ? 'cloud' : 'sun'; }
+function applyLive(days, src) {
+  for (const [date, v] of Object.entries(days || {})) {
+    const hi = Number(v.hi), lo = Number(v.lo), rain = Number(v.rain);
+    if ([hi, lo, rain].every(Number.isFinite)) live[date] = { hi: Math.round(hi), lo: Math.round(lo), rain: Math.round(rain), icon: ['sun', 'cloud', 'rain'].includes(v.icon) ? v.icon : codeIcon(Number(v.code) || 3) };
+  }
+  if (Object.keys(live).length) liveSrc = src;
+  renderAll();
+}
+(async () => {
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${D.coords.lat}&longitude=${D.coords.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&start_date=${D.days[0].date}&end_date=${D.days[D.days.length - 1].date}`;
+    const r = await fetch(u, { signal: ctl.signal }); clearTimeout(t);
+    if (!r.ok) return;
+    const j = await r.json(), d = j.daily; if (!d || !d.time) return;
+    const out = {};
+    d.time.forEach((date, k) => { out[date] = { hi: d.temperature_2m_max[k], lo: d.temperature_2m_min[k], rain: d.precipitation_probability_max[k] ?? 0, code: d.weather_code[k] }; });
+    applyLive(out, '即時預報（Open-Meteo）');
+  } catch (e) { /* 離線或無法連線：沿用範例天氣 */ }
+})();
+
+function weatherTips() {
+  const out = [], ws = D.days.map((d, i) => ({ d, w: wx(i) }));
+  const wet = ws.filter(x => x.w.rain >= 50);
+  if (wet.length) out.push(wet.map(x => md(x.d.date)).join('、') + ' 降雨機率偏高（' + wet.map(x => x.w.rain + '%').join('、') + '），帶傘、穿防水鞋');
+  else if (ws.some(x => x.w.rain >= 30)) out.push('可能有短暫陣雨，包包放把折傘');
+  else out.push('這幾天降雨機率低，適合拍照');
+  const lo = Math.min(...ws.map(x => x.w.lo)), hi = Math.max(...ws.map(x => x.w.hi));
+  if (lo <= 14) out.push(`晚上偏冷（最低 ${lo}°C），燈花季、夜市、泡腳記得加外套`);
+  else if (hi >= 24) out.push(`白天偏暖（最高 ${hi}°C），穿好穿脫的薄外套`);
+  else out.push(`氣溫約 ${lo}–${hi}°C，長袖加一件外套`);
+  return out.concat(D.tips || []);
+}
+
+/* ---------- 導覽 ---------- */
+const VIEWS = ['overview', 'days', 'stay'];
+function route() {
+  const h = location.hash.slice(1);
+  const m = /^day([1-3])$/.exec(h);
+  if (m) { ui.view = 'days'; ui.day = +m[1] - 1; }
+  else if (VIEWS.includes(h)) { ui.view = h; if (h === 'days' && !ui.dayChosen) { const t = todayIdx(); if (t >= 0) ui.day = t; } }
+  else ui.view = 'overview';
+  if (ui.view === 'days') ui.dayChosen = true;
+  for (const v of VIEWS) $('#' + v).hidden = v !== ui.view;
+  $$('.nav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === ui.view ? 'page' : 'false'));
+  renderAll(true);
+}
+function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
+$('#menu').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (!b) return; if (b.dataset.go === 'days') { const t = todayIdx(); go('day' + ((!ui.dayChosen && t >= 0 ? t : ui.day) + 1)); } else go(b.dataset.go); });
+document.addEventListener('click', e => { if (e.target.closest('[data-back]')) $('#menu').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+addEventListener('hashchange', route);
+
+/* ---------- 總覽 ---------- */
+function nextItem() {
+  const now = tpNow();
+  for (let i = 0; i < D.days.length; i++) {
+    if (D.days[i].date < now.date) continue;
+    const it = plan(i).find(x => D.days[i].date > now.date || x.time > now.hm);
+    if (it) return { it, i };
+  }
+  return null;
+}
+function renderOverview() {
+  const now = Date.now(), c = $('#count');
+  if (now < START) {
+    const s = Math.floor((START - now) / 1000);
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    c.innerHTML = `<p class="lab">距離 12/25 08:30 出發還有</p>
+      <div class="big"><div><b>${d}</b><span>天</span></div><div><b>${h}</b><span>小時</span></div><div><b>${m}</b><span>分</span></div></div>
+      <div class="next">第一站：<b>${esc(D.days[0].plans.sunny[1]?.name || '')}</b>（${esc(D.days[0].plans.sunny[1]?.time || '')}）</div>`;
+  } else if (now <= END + 6 * 3600e3) {
+    const t = todayIdx(), n = nextItem();
+    c.innerHTML = `<p class="lab">${esc(md(D.days[Math.max(t, 0)].date))}（${esc(D.days[Math.max(t, 0)].dow)}）</p>
+      <p class="msg">旅程第 <b style="color:var(--red);font-size:40px">${t + 1}</b> 天</p>
+      <div class="next">${n ? `下一站：<b>${esc(n.it.name)}</b>（${n.i === t ? '' : esc(md(D.days[n.i].date)) + ' '}${esc(n.it.time)}）` : '今天的行程都完成了，好好休息！'}</div>`;
+  } else {
+    c.innerHTML = `<p class="msg">旅程圓滿結束</p><div class="next">謝謝一起出遊的大家，明年見！</div>`;
+  }
+  $('#wx3').innerHTML = D.days.map((d, i) => { const w = wx(i); return `<div class="card"><div class="d">${esc(md(d.date))}（${esc(d.dow)}）</div>
+    <svg aria-hidden="true"><use href="#i-${esc(w.icon)}"/></svg><div class="t">${w.hi}° / ${w.lo}°</div><div class="r">降雨 ${w.rain}%</div></div>`; }).join('');
+  $('#wxsrc').textContent = liveSrc ? `天氣來源：${liveSrc}` : '出發前約兩週內會自動更新為最新預報（需連網）。';
+  const st = D.stays[0];
+  $('#facts').innerHTML = [
+    ['日期', '2026/12/25（五）– 12/27（日）'], ['人數', D.people + ' 人'], ['交通', D.transport.mode],
+    ['住宿', st.name + '（兩晚）'], ['第一站', D.days[0].plans.sunny[1].name + ' ' + D.days[0].plans.sunny[1].time], ['小提醒', weatherTips().map(t => '・' + t).join('\n')]
+  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+}
+
+/* ---------- 每日行程 ---------- */
+const TYPE = { sight: '景點', food: '美食', shop: '購物', stay: '住宿', base: '出發・抵達', party: 'PARTY' };
+function moveHtml(g) {
+  if (!g) return '';
+  const icon = g.mode === 'walk' ? 'walk' : g.mode === 'train' ? 'train' : 'car';
+  let t;
+  if (g.mode === 'walk') t = `全程步行・約 ${g.km >= 1 ? g.km + ' km' : Math.round(g.km * 1000) + ' m'}・${g.min} 分`;
+  else t = `${g.mode === 'train' ? '搭火車' : '開車'}約 ${g.min} 分${g.km ? '・' + g.km + ' km' : ''}${g.walk ? `・下車步行 ${g.walk} 分` : ''}`;
+  if (g.note) t += ` ${g.note}`;
+  return `<li class="mv" aria-label="交通"><span class="ln"></span><span class="tx"><svg aria-hidden="true"><use href="#i-${icon}"/></svg>${esc(t)}</span></li>`;
+}
+function detail(it) {
+  const rows = [];
+  const add = (k, v) => { if (v) rows.push(`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`); };
+  if (it.type === 'sight') { add('停留', it.stay); add('資訊', it.info); }
+  else if (it.type === 'food') { add('料理', it.cuisine); add('招牌', it.dish); add('預算', it.budget); add('訂位', it.booking); add('資訊', it.hours); }
+  else if (it.type === 'shop') { add('推薦', it.items); add('付款', it.pay); add('營業', it.hours); }
+  else { add('資訊', it.info); }
+  return rows.length ? `<dl>${rows.join('')}</dl>` : '';
+}
+function renderDays(anim) {
+  const i = ui.day, day = D.days[i], items = plan(i), w = wx(i), st = D.stays.find(s => s.id === day.stay) || D.stays[0];
+  $('#daytabs').innerHTML = D.days.map((d, k) => `<button data-day="${k}" aria-pressed="${k === i}"><b>${esc(md(d.date))}（${esc(d.dow)}）</b><small>第 ${k + 1} 天</small></button>`).join('');
+  $('#dtitle').textContent = day.title;
+  $('#sum').innerHTML = `<div class="card"><button class="sum-row" id="sumbtn" aria-expanded="${ui.open}" aria-controls="summore">
+      <svg class="w" aria-hidden="true"><use href="#i-${esc(w.icon)}"/></svg>
+      <span class="t">${w.hi}°/${w.lo}° 降雨 ${w.rain}%</span><span class="h">｜${esc(st.name)}</span>
+      <svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <div class="sum-more" id="summore" ${ui.open ? '' : 'hidden'}>
+      <p><span class="k">穿搭建議</span>${esc(w.outfit)}</p>
+      <p><span class="k">今晚住宿</span>${esc(st.name)}<br>${esc(st.address)}</p>
+      <p><a class="mapbtn" href="${mapUrl(st.map || st.address)}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Google 地圖</a></p>
+    </div></div>`;
+  const nDone = items.filter(it => done[it.id]).length;
+  $('#prog').textContent = `已完成 ${nDone}/${items.length}`;
+  let html = '', k = 0;
+  items.forEach(it => {
+    html += moveHtml(it.go);
+    const isDone = !!done[it.id];
+    html += `<li class="it${isDone ? ' done' : ''}${anim && !reduceMotion ? ' pop' : ''}" style="--i:${k++}">
+      <span class="tm">${esc(it.time)}</span>
+      <div class="ic ${esc(it.type)}">
+        <div class="top"><span class="tag k-${esc(it.type)}">${esc(TYPE[it.type] || '')}</span>${it.must ? '<span class="tag must">必去</span>' : ''}${it.sample ? '<span class="tag sample">範例</span>' : ''}</div>
+        <h4>${esc(it.name)}</h4>${detail(it)}${it.note ? `<p class="nt">${esc(it.note)}</p>` : ''}
+        <div class="acts"><button class="chk" data-done="${esc(it.id)}" aria-pressed="${isDone}"><span class="bx">${isDone ? '✓' : ''}</span>${isDone ? '已完成' : '標記完成'}</button>
+        ${it.map ? `<a class="mapbtn" href="${mapUrl(it.map)}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>地圖</a>` : ''}</div>
+      </div></li>`;
+  });
+  $('#tl').innerHTML = html;
+}
+$('#daytabs').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) go('day' + (+b.dataset.day + 1)); });
+$('#sum').addEventListener('click', e => { if (e.target.closest('#sumbtn')) { ui.open = !ui.open; renderDays(false); } });
+$('#tl').addEventListener('click', e => {
+  const b = e.target.closest('[data-done]'); if (!b) return;
+  const id = b.dataset.done; if (done[id]) delete done[id]; else done[id] = 1;
+  LS.set('yl-done', done); renderDays(false);
+});
+/* ---------- 住宿速查 ---------- */
+function renderStay() {
+  $('#staylist').innerHTML = D.stays.map(s => `<div class="card stay">
+    <span class="tag k-stay">住宿・${esc(s.nights)}</span>
+    <h3 style="margin-top:8px">${esc(s.name)}</h3><p class="addr">${esc(s.address)}</p>
+    <a class="mapbtn" href="${mapUrl(s.map || s.address)}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>開啟 Google 地圖</a>
+    <div class="kv">
+      <div><span>入住</span><b>${esc(s.checkin)}</b></div><div><span>退房</span><b>${esc(s.checkout)}</b></div>
+      <div><span>最近車站</span><b>${esc(s.station)}</b></div><div><span>電話</span><b style="font-size:16px">${esc(s.phone)}</b></div>
+      <div class="wide"><span>車站距離</span><b>${esc(s.stationWalk)}</b></div>
+      <div class="wide"><span>停車</span><b>${esc(s.parking)}</b></div>
+      <div class="wide"><span>設施</span><b>${esc(s.features)}</b></div>
+      <div class="wide"><span>聯絡</span><b>${esc(s.contact)}</b></div>
+    </div></div>`).join('');
+  $('#costs').innerHTML = `<h3>餐廳＆門票費用</h3><p class="note" style="margin:0 0 6px">每人／5 人合計（新台幣）</p>
+    <table class="ct"><tbody>${D.costs.map(r => `<tr><td><b>${esc(r[0])}</b><small>${esc(r[1])}</small></td><td class="n">${esc(r[2])}</td><td class="n"><b>${esc(r[3])}</b></td></tr>`).join('')}
+    <tr class="sum"><td>已知費用小計<small>不含住宿、油錢、夜市</small></td><td class="n">${esc(D.costTotal[0])}</td><td class="n">${esc(D.costTotal[1])}</td></tr></tbody></table>
+    <p class="note">${esc(D.bookings)}</p>`;
+  $('#trans').innerHTML = `<span class="tag k-base">去回程交通</span><h3 style="margin-top:8px">${esc(D.transport.mode)}</h3>
+    <div class="kv"><div class="wide"><span>去程 12/25</span><b>${esc(D.transport.go)}</b></div><div class="wide"><span>回程 12/27</span><b>${esc(D.transport.back)}</b></div></div>`;
+}
+
+/* ---------- 共用 ---------- */
+function renderAll(anim) {
+  if (ui.view === 'overview') renderOverview();
+  else if (ui.view === 'days') renderDays(!!anim);
+  else renderStay();
+}
+$('#ttl').textContent = D.title; $('#sub').textContent = D.subtitle;
+route();
+setInterval(() => { if (ui.view === 'overview') renderOverview(); }, 30000);
+}
+</script>
+</body>
+</html>
