@@ -69,12 +69,9 @@ window.TRIP_DATA = {
             go: { mode: "car", min: 10, note: "（範例）" },
             cuisine: "窯烤雞・熱炒", dish: "招牌窯烤雞＋熱炒", budget: "5 人約 NT$2,500（每人約 NT$500）",
             booking: "聖誕夜建議先訂位：03-928-9577", hours: "礁溪路三段42號；11:00–21:00，週三休" },
-          { id: "d1-lantern", time: "19:45", type: "sight", name: "礁溪溫泉燈花季", map: "湯圍溝溫泉公園",
+          { id: "d1-back", time: "19:15", type: "stay", name: "回沐沐林・桌遊之夜", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 10, note: "（範例）" },
-            stay: "約 1 小時", info: "溫泉街看燈・湯圍溝泡腳", note: "帶小毛巾擦腳" },
-          { id: "d1-back", time: "21:00", type: "stay", name: "回沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
-            go: { mode: "car", min: 10, note: "（範例）" },
-            info: "第一晚", note: "大螢幕續攤" }
+            info: "第一晚；晚餐後直接回住宿", note: "打桌遊、大螢幕續攤" }
         ]
       }
     },
@@ -106,7 +103,6 @@ window.TRIP_DATA = {
     {
       date: "2026-12-27", dow: "日", title: "慢步調・光影・回台北", stay: "mumulin",
       weather: { icon: "cloud", hi: 19, lo: 15, rain: 40 },
-      rainNote: "雨天備案：礁溪泡溫泉＋市區午餐，14:00 回台北",
       plans: {
         sunny: [
           { id: "d3-checkout", time: "11:00", type: "stay", name: "沐沐林退房", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
@@ -480,7 +476,7 @@ function weatherTips() {
   else if (ws.some(x => x.w.rain >= 30)) out.push('可能有短暫陣雨，包包放把折傘');
   else out.push('這幾天降雨機率低，適合拍照');
   const lo = Math.min(...ws.map(x => x.w.lo)), hi = Math.max(...ws.map(x => x.w.hi));
-  if (lo <= 14) out.push(`晚上偏冷（最低 ${lo}°C），燈花季、夜市、泡腳記得加外套`);
+  if (lo <= 14) out.push(`晚上偏冷（最低 ${lo}°C），夜市、泡腳記得加外套`);
   else if (hi >= 24) out.push(`白天偏暖（最高 ${hi}°C），穿好穿脫的薄外套`);
   else out.push(`氣溫約 ${lo}–${hi}°C，長袖加一件外套`);
   return out.concat(D.tips || []);
