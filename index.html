@@ -19,14 +19,14 @@
 window.TRIP_DATA = {
   title: "宜蘭聖誕輕旅行",
   subtitle: "礁溪溫泉・蘭陽平原・三天兩夜",
-  start: "2026-12-25T08:30:00+08:00",
+  start: "2026-12-25T09:00:00+08:00",
   end: "2026-12-27T17:00:00+08:00",
   people: 5,
   coords: { lat: 24.83, lon: 121.77 },                      // 天氣預報用（礁溪）
   transport: {
     mode: "自行開車",
-    go: "台北 08:30 出發，國道 5 號；連假雪隧車多，預留 1.5 小時",
-    back: "12/27 15:00 由羅東上國道 5 號回台北，17:30 在台北吃晚餐"
+    go: "台北 09:00 出發，國道 5 號；連假雪隧車多，預留 1.5–2 小時",
+    back: "12/27 14:30 由羅東上國道 5 號，避開週日最塞時段，約 16:30–17:00 到台北"
   },
   stays: [{
     id: "mumulin",
@@ -49,33 +49,33 @@ window.TRIP_DATA = {
       weather: { icon: "cloud", hi: 19, lo: 14, rain: 50 },
       plans: {
         sunny: [
-          { id: "d1-depart", time: "08:30", type: "base", name: "台北出發", note: "連假雪隧車多，預留 1.5 小時" },
-          { id: "d1-nine", time: "10:00", type: "food", name: "九號咖啡外澳館", map: "九號咖啡 外澳館",
-            go: { mode: "car", min: 90, note: "國道 5 號（含塞車）" },
-            cuisine: "海景咖啡・早午餐", dish: "海景早午餐", budget: "依點餐（三間咖啡廳合計每人約 NT$1,000）",
-            booking: "（範例）出發前確認是否可訂位", hours: "外澳沙灘旁，台 2 線濱海公路上",
+          { id: "d1-depart", time: "09:00", type: "base", name: "台北出發", note: "國道 5 號；連假雪隧車多，預留 1.5–2 小時" },
+          { id: "d1-nine", time: "10:30", type: "food", name: "九號咖啡外澳館", map: "九號咖啡 外澳館",
+            go: { mode: "car", min: 90, note: "國道 5 號（含塞車，約 1.5–2 小時）" },
+            cuisine: "海景咖啡・早午餐", dish: "海景早午餐，約 1 小時", budget: "依點餐",
+            booking: "出發前確認是否需訂位", hours: "外澳沙灘旁，台 2 線濱海公路上",
             note: "三角形黃色建築，金色拱門可把龜山島拍進照片" },
-          { id: "d1-ninja", time: "11:45", type: "sight", must: true, name: "宜蘭忍者村", map: "宜蘭忍者村 礁溪",
+          { id: "d1-ninja", time: "12:15", type: "sight", must: true, name: "宜蘭忍者村", map: "宜蘭忍者村 礁溪",
             go: { mode: "car", min: 25, note: "（範例）" },
-            stay: "闖關約 1.5 小時", info: "假日票 NT$220；龍潭湖旁，有停車場", note: "十關忍術闖關，完成後憑票根換手裏劍" },
-          { id: "d1-nikko", time: "13:45", type: "food", name: "日光山茶屋", map: "日光山茶屋 礁溪",
+            stay: "約 1.5 小時", info: "假日票 NT$220／人；龍潭湖旁，有停車場", note: "十關忍術闖關，完成後憑票根換手裏劍" },
+          { id: "d1-jiaoxi", time: "14:00", type: "food", name: "礁溪市區吃吃逛逛", map: "湯圍溝溫泉公園",
             go: { mode: "car", min: 15, note: "（範例）" },
-            cuisine: "日式茶屋・下午茶", dish: "普洱等自家茶品、茶點", budget: "依點餐",
-            booking: "可線上預約，建議先訂", hours: "下午茶兼當午餐；礁溪鄉興農路322巷6號" },
+            cuisine: "在地小吃午餐・甜點", dish: "玉仁八寶冬粉／柯氏蔥油餅＋花生捲冰淇淋；奕順軒奶凍捲", budget: "每人約 NT$160",
+            booking: "不需訂位", hours: "湯圍溝泡腳、溫泉街逛逛" },
           { id: "d1-checkin", time: "15:30", type: "stay", name: "入住沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 10, note: "（範例）" },
             info: "入住 15:00 起", note: "休息" },
-          { id: "d1-duck", time: "17:30", type: "food", must: true, name: "蘭城晶英 紅樓中餐廳", map: "蘭城晶英酒店 紅樓中餐廳",
-            go: { mode: "car", min: 17, note: "17:10 出發" },
-            cuisine: "中餐・聖誕晚餐", dish: "櫻桃霸王鴨五吃", budget: "櫻桃鴨套餐 NT$5,800＋10% 服務費（每人約 NT$1,276）",
-            booking: "電話 03-910-1011，每桌訂金 NT$1,000", hours: "宜蘭市民權路二段36號 6 樓" },
+          { id: "d1-chicken", time: "17:30", type: "food", must: true, name: "天下第一窯烤雞", map: "天下第一窯烤雞 礁溪路三段42號",
+            go: { mode: "car", min: 10, note: "（範例）" },
+            cuisine: "窯烤雞・熱炒", dish: "招牌窯烤雞＋熱炒", budget: "5 人約 NT$2,500（每人約 NT$500）",
+            booking: "聖誕夜建議先訂位：03-928-9577", hours: "礁溪路三段42號；11:00–21:00，週三休" },
           { id: "d1-lantern", time: "19:45", type: "sight", name: "礁溪溫泉燈花季", map: "湯圍溝溫泉公園",
-            go: { mode: "car", min: 20, note: "（範例）" },
+            go: { mode: "car", min: 10, note: "（範例）" },
             stay: "約 1 小時", info: "溫泉街看燈・湯圍溝泡腳", note: "帶小毛巾擦腳" },
           { id: "d1-back", time: "21:00", type: "stay", name: "回沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 10, note: "（範例）" },
             info: "第一晚", note: "大螢幕續攤" }
-        ],
+        ]
       }
     },
     {
@@ -104,40 +104,42 @@ window.TRIP_DATA = {
       }
     },
     {
-      date: "2026-12-27", dow: "日", title: "慢步調・拍照・回台北", stay: "mumulin",
+      date: "2026-12-27", dow: "日", title: "慢步調・光影・回台北", stay: "mumulin",
       weather: { icon: "cloud", hi: 19, lo: 15, rain: 40 },
+      rainNote: "雨天備案：礁溪泡溫泉＋市區午餐，14:00 回台北",
       plans: {
         sunny: [
           { id: "d3-checkout", time: "11:00", type: "stay", name: "沐沐林退房", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             info: "退房 11:00", note: "收好行李、確認東西沒落下" },
           { id: "d3-blossom", time: "11:15", type: "food", name: "蒔花咖啡", map: "蒔花咖啡 DailyBlossom Cafe 礁溪",
             go: { mode: "car", min: 10, note: "（範例）" },
-            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡", budget: "依點餐；只收現金",
-            booking: "不接訂位，早點到", hours: "礁溪鄉十六結路23之17號", note: "田園中的白色建築，適合拍照" },
-          { id: "d3-hertifa", time: "13:15", type: "sight", name: "赫蒂法莊園", map: "赫蒂法莊園",
-            go: { mode: "car", min: 30 },
-            stay: "約 1.5 小時", info: "門票 NT$250，可全額折抵園內消費（如咖啡）；五結鄉五濱路一段40號", note: "空中城堡・生命之樹鏡池" },
-          { id: "d3-hwy", time: "15:00", type: "base", name: "羅東上國五回台北", note: "假日回程車多，出發前查路況",
-            go: { mode: "car", min: 15, note: "到羅東交流道（範例）" } },
-          { id: "d3-dinner", time: "17:30", type: "food", name: "台北晚餐", map: "",
-            go: { mode: "car", min: 150, note: "國道 5 號（含塞車，範例）" },
-            cuisine: "（未定）", budget: "依點餐" }
-        ],
+            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡（約 1.5 小時）", budget: "依點餐；只收現金",
+            booking: "出發前確認是否需訂位", hours: "礁溪鄉十六結路23之17號", note: "田園中的白色建築，適合拍照" },
+          { id: "d3-zhongxing", time: "13:00", type: "sight", name: "中興文化創意園區", map: "中興文化創意園區",
+            go: { mode: "car", min: 30, note: "到五結（範例）" },
+            stay: "約 1–1.5 小時", info: "免費；2026 映像節《追光》：有料倉庫 10 件光影作品（10:00–18:00）、南榕廣場裝置《想像力》",
+            note: "12 公尺聖誕樹 17:00 才亮燈，下午看不到亮燈版" },
+          { id: "d3-hwy", time: "14:30", type: "base", name: "羅東上國五回台北", note: "避開週日最塞時段",
+            go: { mode: "car", min: 10, note: "到羅東交流道（範例）" } },
+          { id: "d3-home", time: "16:30", type: "base", name: "抵達台北", note: "約 16:30–17:00 到",
+            go: { mode: "car", min: 120, note: "國道 5 號" } }
+        ]
       }
     }
   ],
   costs: [
-    ["蘭城晶英 紅樓", "櫻桃鴨套餐 5,800＋10% 服務費", "約 1,276", "6,380"],
+    ["天下第一窯烤雞", "招牌窯烤雞＋熱炒", "約 500", "約 2,500"],
+    ["礁溪市區午餐點心", "冬粉、蔥油餅、花生捲冰淇淋、奶凍捲", "約 160", "約 800"],
     ["遛遛三星", "門票 250＋狐狸村 399", "649", "3,245"],
     ["宜蘭忍者村", "假日票", "220", "1,100"],
-    ["赫蒂法莊園", "門票可全額折抵園內消費", "250", "1,250"],
     ["噶瑪蘭酒廠", "參觀免費・品飲 3 款 800 元（自選）", "0", "0"],
     ["清水地熱", "免門票・停車 50 元／車・食材另計", "—", "50"],
-    ["九號咖啡・日光山茶屋・蒔花咖啡", "依點餐", "約 1,000", "約 5,000"],
+    ["中興文化創意園區", "免費", "0", "0"],
+    ["九號咖啡・蒔花咖啡", "依點餐", "約 1,000", "約 5,000"],
     ["羅東夜市", "小吃自由吃", "—", "—"]
   ],
-  costTotal: ["約 3,395", "約 17,025"],
-  bookings: "要預約：晶英 03-910-1011（每桌訂金 1,000）・狐狸村線上預約 12/26 中午場",
+  costTotal: ["約 2,539", "約 12,695"],
+  bookings: "要預約：天下第一窯烤雞 03-928-9577（12/25 17:30，5 人）・狐狸村線上預約 12/26 中午場・蒔花咖啡／九號咖啡確認是否需訂位",
   tips: ["聖誕派對服裝別忘了（紅・綠・白）"]   // 固定提醒；天氣相關提醒會依預報自動產生
 };</script>
 <style>
@@ -336,12 +338,14 @@ button{cursor:pointer}
 .sum-more .k{color:var(--muted);font-size:14px;display:block}
 .mapbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--line);text-decoration:none;font-weight:700;background:var(--card);white-space:nowrap}
 .mapbtn svg{width:18px;height:18px}
+.rainnote{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:var(--sight);border:1.5px dashed var(--line);font-size:15px}
 .prog{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:right}
 </style>
 <section id="days" hidden>
   <h2 class="sec-h">每日行程</h2>
   <div class="tabs3" id="daytabs" role="group" aria-label="選擇日期"></div>
   <h3 class="dtitle" id="dtitle"></h3>
+  <p class="rainnote" id="rainnote" hidden></p>
   <div class="sum" id="sum"></div>
   <p class="prog" id="prog"></p>
 
@@ -515,7 +519,7 @@ function renderOverview() {
   if (now < START) {
     const s = Math.floor((START - now) / 1000);
     const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-    c.innerHTML = `<p class="lab">距離 12/25 08:30 出發還有</p>
+    c.innerHTML = `<p class="lab">距離 ${esc(md(D.days[0].date))} ${esc(D.days[0].plans.sunny[0].time)} 出發還有</p>
       <div class="big"><div><b>${d}</b><span>天</span></div><div><b>${h}</b><span>小時</span></div><div><b>${m}</b><span>分</span></div></div>
       <div class="next">第一站：<b>${esc(D.days[0].plans.sunny[1]?.name || '')}</b>（${esc(D.days[0].plans.sunny[1]?.time || '')}）</div>`;
   } else if (now <= END + 6 * 3600e3) {
@@ -560,6 +564,7 @@ function renderDays(anim) {
   const i = ui.day, day = D.days[i], items = plan(i), w = wx(i), st = D.stays.find(s => s.id === day.stay) || D.stays[0];
   $('#daytabs').innerHTML = D.days.map((d, k) => `<button data-day="${k}" aria-pressed="${k === i}"><b>${esc(md(d.date))}（${esc(d.dow)}）</b><small>第 ${k + 1} 天</small></button>`).join('');
   $('#dtitle').textContent = day.title;
+  $('#rainnote').textContent = day.rainNote || ''; $('#rainnote').hidden = !day.rainNote;
   $('#sum').innerHTML = `<div class="card"><button class="sum-row" id="sumbtn" aria-expanded="${ui.open}" aria-controls="summore">
       <svg class="w" aria-hidden="true"><use href="#i-${esc(w.icon)}"/></svg>
       <span class="t">${w.hi}°/${w.lo}° 降雨 ${w.rain}%</span><span class="h">｜${esc(st.name)}</span>
