@@ -19,13 +19,13 @@
 window.TRIP_DATA = {
   title: "宜蘭聖誕輕旅行",
   subtitle: "礁溪溫泉・蘭陽平原・三天兩夜",
-  start: "2026-12-25T09:00:00+08:00",
+  start: "2026-12-25T08:00:00+08:00",
   end: "2026-12-27T17:00:00+08:00",
   people: 5,
   coords: { lat: 24.83, lon: 121.77 },                      // 天氣預報用（礁溪）
   transport: {
     mode: "自行開車",
-    go: "台北 09:00 出發，國道 5 號",
+    go: "台北 08:00 出發，北宜或國 5，預估 2–2.5 小時（連假國 5 南向尖峰 05:00–17:00）",
     back: "12/27 12:45 上國道 5 號，約 14:00 到台北；下午看體力逛華山、信義區"
   },
   stays: [{
@@ -45,22 +45,21 @@ window.TRIP_DATA = {
   }],
   days: [
     {
-      date: "2026-12-25", dow: "五", title: "海景・動物・礁溪・桌遊", stay: "mumulin",
+      date: "2026-12-25", dow: "五", title: "動物・礁溪・烤雞・桌遊", stay: "mumulin",
       weather: { icon: "rain", hi: 22, lo: 11, rain: 60, note: "北風強" },
       plans: {
         sunny: [
-          { id: "d1-depart", time: "09:00", type: "base", name: "台北出發", note: "國道 5 號" },
-          { id: "d1-nine", time: "10:30", type: "food", name: "九號咖啡外澳館", map: "九號咖啡 外澳館",
-            go: { mode: "car", min: 90, note: "國道 5 號（範例）" },
-            cuisine: "海景咖啡・早午餐", dish: "海景早午餐", budget: "依點餐",
-            hours: "外澳沙灘旁，台 2 線濱海公路上", note: "三角形黃色建築，金色拱門可把龜山島拍進照片" },
-          { id: "d1-lanyang", time: "11:45", type: "sight", must: true, name: "蘭陽動植物王國", map: "蘭陽動植物王國",
-            go: { mode: "car", min: 20, note: "到壯圍（範例）" },
-            stay: "約 2 小時", info: "壯圍；門票 NT$280，飼料另購 NT$50", note: "水豚、羊駝、袋鼠、狐獴等 20 多種動物" },
-          { id: "d1-jiaoxi", time: "14:00", type: "food", name: "礁溪市區午餐・泡腳・散步", map: "湯圍溝溫泉公園",
-            go: { mode: "car", min: 20, note: "（範例）" },
-            cuisine: "在地小吃午餐", dish: "礁溪市區午餐", budget: "依點餐",
-            hours: "湯圍溝泡腳、溫泉街散步" },
+          { id: "d1-depart", time: "08:00", type: "base", name: "台北出發", note: "連假國 5 南向尖峰 05:00–17:00；石碇、坪林南向入口 00:00–12:00 封閉。可走北宜或國 5，預估 2–2.5 小時" },
+          { id: "d1-lanyang", time: "10:15", type: "sight", must: true, name: "蘭陽動植物王國", map: "蘭陽動植物王國 壯圍",
+            go: { mode: "car", min: 135, note: "北宜或國 5" },
+            stay: "約 2 小時", info: "壯圍鄉紅葉路62-13號；門票 NT$280，有心得說只收現金，先備現金；園區有免費停車場，假日可能停到路邊",
+            note: "水豚、羊駝、袋鼠、狐獴等 20 多種動物" },
+          { id: "d1-koko", time: "12:30", type: "food", name: "科科家", map: "科科家 礁溪路四段31巷15號",
+            go: { mode: "car", min: 20 },
+            cuisine: "午餐", budget: "依點餐", hours: "礁溪路四段31巷15號" },
+          { id: "d1-jiaoxi", time: "14:00", type: "sight", name: "湯圍溝泡腳・溫泉街散步", map: "湯圍溝溫泉公園",
+            go: { mode: "car", min: 10, note: "（範例）" },
+            stay: "約 1.5 小時", info: "湯圍溝泡腳、溫泉街散步", note: "帶小毛巾擦腳" },
           { id: "d1-checkin", time: "15:30", type: "stay", name: "入住沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 10, note: "（範例）" },
             info: "入住 15:00 起", note: "休息" },
@@ -85,7 +84,7 @@ window.TRIP_DATA = {
             stay: "DIY 約 40 分鐘", info: "入園門票 NT$200 可折抵消費；威士忌實驗室 DIY 11:10 場，NT$1,800／300ml，現場報名繳費、不用預約" },
           { id: "d2-bourou", time: "14:00", type: "food", name: "福美卜肉", map: "福美卜肉 三星路七段258號",
             go: { mode: "car", min: 21, note: "順路往清水地熱" },
-            cuisine: "宜蘭小吃・午餐", dish: "卜肉", budget: "依點餐", hours: "三星路七段258號" },
+            cuisine: "宜蘭小吃・午餐", dish: "卜肉", budget: "依點餐", hours: "三星路七段258號；週六 11:00–19:00 連續營業" },
           { id: "d2-qingshui", time: "15:00", type: "sight", name: "清水地熱公園", map: "清水地熱公園",
             go: { mode: "car", min: 15, note: "（範例）" },
             stay: "15:00–16:00", info: "泡腳、煮蛋；停車 NT$50／車", note: "假日可能在清水橋口總量管制，排太長就放棄" },
@@ -108,14 +107,14 @@ window.TRIP_DATA = {
             info: "退房 11:00", note: "收好行李、確認東西沒落下" },
           { id: "d3-blossom", time: "11:15", type: "food", name: "蒔花咖啡", map: "蒔花咖啡 DailyBlossom Cafe 礁溪",
             go: { mode: "car", min: 10, note: "（範例）" },
-            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡", budget: "依點餐；只收現金",
-            hours: "礁溪鄉十六結路23之17號", note: "田園中的白色建築，適合拍照" },
+            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡", budget: "依點餐；付款與低消說法不一，先備現金／台灣Pay",
+            booking: "假日熱門，可能要候位", hours: "礁溪十六結路23-17號", note: "田園中的白色建築，適合拍照" },
           { id: "d3-hwy", time: "12:45", type: "base", name: "上國道 5 號回台北",
             go: { mode: "car", min: 10, note: "到礁溪交流道（範例）" } },
           { id: "d3-home", time: "14:00", type: "base", name: "抵達台北",
             go: { mode: "car", min: 75, note: "國道 5 號" } },
           { id: "d3-huashan", time: "下午", type: "sight", name: "華山冬日森之集", map: "華山1914文化創意產業園區",
-            stay: "看體力決定", info: "12/27 最後一天，開到 20:00" },
+            stay: "看體力決定", info: "12/27 最後一天，11:00–19:00", note: "先去華山，不要排太晚" },
           { id: "d3-xinyi", time: "傍晚", type: "food", name: "信義區耶誕樹＋晚餐", map: "信義區 耶誕樹",
             cuisine: "晚餐（未定）", budget: "依點餐", note: "看體力決定" }
         ]
@@ -124,13 +123,12 @@ window.TRIP_DATA = {
   ],
   costs: [
     ["天下第一窯烤雞", "招牌窯烤雞＋熱炒", "約 500", "約 2,500"],
-    ["蘭陽動植物王國", "門票（飼料另購 50 元）", "280", "1,400"],
+    ["蘭陽動植物王國", "門票（先備現金）", "280", "1,400"],
     ["噶瑪蘭酒廠", "入園門票，可折抵消費；DIY 1,800 元／300ml（自選）", "200", "1,000"],
     ["清水地熱", "停車 50 元／車・食材另計", "—", "50"],
-    ["九號咖啡・蒔花咖啡", "依點餐", "約 1,000", "約 5,000"],
-    ["礁溪午餐・福美卜肉・羅東夜市", "依點餐", "—", "—"]
+    ["科科家・福美卜肉・蒔花咖啡・羅東夜市", "依點餐", "—", "—"]
   ],
-  costTotal: ["約 1,990", "約 9,950"],
+  costTotal: ["約 990", "約 4,950"],
   bookings: "要訂位：天下第一窯烤雞 03-928-9577（12/25 17:30，5 人）・噶瑪蘭 DIY 現場報名繳費，不用預約",
   tips: ["桌遊記得帶《我是大老闆》", "聖誕派對服裝別忘了（紅・綠・白＋聖誕帽）"]   // 固定提醒；天氣相關提醒會依預報自動產生
 };
