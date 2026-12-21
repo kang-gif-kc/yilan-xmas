@@ -25,8 +25,8 @@ window.TRIP_DATA = {
   coords: { lat: 24.83, lon: 121.77 },                      // 天氣預報用（礁溪）
   transport: {
     mode: "自行開車",
-    go: "台北 09:00 出發，國道 5 號；連假雪隧車多，預留 1.5–2 小時",
-    back: "12/27 14:30 由羅東上國道 5 號，避開週日最塞時段，約 16:30–17:00 到台北"
+    go: "台北 09:00 出發，國道 5 號",
+    back: "12/27 12:45 上國道 5 號，約 14:00 到台北；下午看體力逛華山、信義區"
   },
   stays: [{
     id: "mumulin",
@@ -45,99 +45,97 @@ window.TRIP_DATA = {
   }],
   days: [
     {
-      date: "2026-12-25", dow: "五", title: "海景・礁溪・聖誕夜", stay: "mumulin",
-      weather: { icon: "cloud", hi: 19, lo: 14, rain: 50 },
+      date: "2026-12-25", dow: "五", title: "海景・動物・礁溪・桌遊", stay: "mumulin",
+      weather: { icon: "rain", hi: 22, lo: 11, rain: 60, note: "北風強" },
       plans: {
         sunny: [
-          { id: "d1-depart", time: "09:00", type: "base", name: "台北出發", note: "國道 5 號；連假雪隧車多，預留 1.5–2 小時" },
+          { id: "d1-depart", time: "09:00", type: "base", name: "台北出發", note: "國道 5 號" },
           { id: "d1-nine", time: "10:30", type: "food", name: "九號咖啡外澳館", map: "九號咖啡 外澳館",
-            go: { mode: "car", min: 90, note: "國道 5 號（含塞車，約 1.5–2 小時）" },
-            cuisine: "海景咖啡・早午餐", dish: "海景早午餐，約 1 小時", budget: "依點餐",
-            booking: "出發前確認是否需訂位", hours: "外澳沙灘旁，台 2 線濱海公路上",
-            note: "三角形黃色建築，金色拱門可把龜山島拍進照片" },
-          { id: "d1-ninja", time: "12:15", type: "sight", must: true, name: "宜蘭忍者村", map: "宜蘭忍者村 礁溪",
-            go: { mode: "car", min: 25, note: "（範例）" },
-            stay: "約 1.5 小時", info: "假日票 NT$220／人；龍潭湖旁，有停車場", note: "十關忍術闖關，完成後憑票根換手裏劍" },
-          { id: "d1-jiaoxi", time: "14:00", type: "food", name: "礁溪市區吃吃逛逛", map: "湯圍溝溫泉公園",
-            go: { mode: "car", min: 15, note: "（範例）" },
-            cuisine: "在地小吃午餐・甜點", dish: "玉仁八寶冬粉／柯氏蔥油餅＋花生捲冰淇淋；奕順軒奶凍捲", budget: "每人約 NT$160",
-            booking: "不需訂位", hours: "湯圍溝泡腳、溫泉街逛逛" },
+            go: { mode: "car", min: 90, note: "國道 5 號（範例）" },
+            cuisine: "海景咖啡・早午餐", dish: "海景早午餐", budget: "依點餐",
+            hours: "外澳沙灘旁，台 2 線濱海公路上", note: "三角形黃色建築，金色拱門可把龜山島拍進照片" },
+          { id: "d1-lanyang", time: "11:45", type: "sight", must: true, name: "蘭陽動植物王國", map: "蘭陽動植物王國",
+            go: { mode: "car", min: 20, note: "到壯圍（範例）" },
+            stay: "約 2 小時", info: "壯圍；門票 NT$280，飼料另購 NT$50", note: "水豚、羊駝、袋鼠、狐獴等 20 多種動物" },
+          { id: "d1-jiaoxi", time: "14:00", type: "food", name: "礁溪市區午餐・泡腳・散步", map: "湯圍溝溫泉公園",
+            go: { mode: "car", min: 20, note: "（範例）" },
+            cuisine: "在地小吃午餐", dish: "礁溪市區午餐", budget: "依點餐",
+            hours: "湯圍溝泡腳、溫泉街散步" },
           { id: "d1-checkin", time: "15:30", type: "stay", name: "入住沐沐林", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 10, note: "（範例）" },
             info: "入住 15:00 起", note: "休息" },
           { id: "d1-chicken", time: "17:30", type: "food", must: true, name: "天下第一窯烤雞", map: "天下第一窯烤雞 礁溪路三段42號",
             go: { mode: "car", min: 10, note: "（範例）" },
             cuisine: "窯烤雞・熱炒", dish: "招牌窯烤雞＋熱炒", budget: "5 人約 NT$2,500（每人約 NT$500）",
-            booking: "聖誕夜建議先訂位：03-928-9577", hours: "礁溪路三段42號；11:00–21:00，週三休" },
-          { id: "d1-back", time: "19:15", type: "stay", name: "回沐沐林・桌遊之夜", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
+            booking: "不訂位，現場等", hours: "礁溪路三段42號" },
+          { id: "d1-back", time: "19:30", type: "stay", name: "回沐沐林・桌遊之夜", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 10, note: "（範例）" },
-            info: "第一晚；晚餐後直接回住宿", note: "打桌遊、大螢幕續攤" }
+            info: "第一晚", note: "桌遊記得帶《我是大老闆》" }
         ]
       }
     },
     {
-      date: "2026-12-26", dow: "六", title: "酒廠・白狐狸・溫泉・派對", stay: "mumulin",
-      weather: { icon: "rain", hi: 18, lo: 14, rain: 60 },
+      date: "2026-12-26", dow: "六", title: "睡飽・威士忌・地熱・派對", stay: "mumulin",
+      weather: { icon: "cloud", hi: null, lo: null, rain: 20, feel: "體感約 10°C", outfit: "體感約 10°C，厚外套＋毛衣穿暖" },
       plans: {
         sunny: [
-          { id: "d2-depart", time: "10:00", type: "base", name: "從沐沐林出發", note: "往員山約 20 分鐘" },
-          { id: "d2-kavalan", time: "10:20", type: "sight", must: true, name: "噶瑪蘭威士忌酒廠", map: "金車噶瑪蘭威士忌酒廠",
-            go: { mode: "car", min: 20 },
-            stay: "約 1 小時 20 分", info: "參觀免費；品飲 3 款 NT$800（自選）", note: "20 週年特展・威士忌 DIY" },
-          { id: "d2-wander", time: "11:45", type: "sight", must: true, name: "遛遛三星", map: "遛遛三星 Wander Space",
-            go: { mode: "car", min: 25, note: "（範例）" },
-            stay: "約 3 小時（含園區午餐）", info: "門票 NT$250＋狐狸村 NT$399", note: "白狐狸互動" },
-          { id: "d2-qingshui", time: "14:45", type: "sight", name: "清水地熱公園", map: "清水地熱公園",
-            go: { mode: "car", min: 20, note: "（範例）" },
-            stay: "約 1.5 小時", info: "免門票；停車 NT$50／車，食材另計", note: "煮溫泉蛋・泡腳；17:00 關門" },
+          { id: "d2-sleep", time: "早上", type: "base", name: "睡到自然醒", note: "不排早上行程" },
+          { id: "d2-kavalan", time: "11:00", type: "sight", must: true, name: "噶瑪蘭威士忌酒廠", map: "金車噶瑪蘭威士忌酒廠",
+            go: { mode: "car", min: 20, note: "往員山" },
+            stay: "DIY 約 40 分鐘", info: "入園門票 NT$200 可折抵消費；威士忌實驗室 DIY 11:10 場，NT$1,800／300ml，現場報名繳費、不用預約",
+            note: "駕駛不要試飲。11:10 場額滿就改 13:10 場，午餐順延到 14:30 也來得及" },
+          { id: "d2-bourou", time: "14:00", type: "food", name: "福美卜肉", map: "福美卜肉 三星路七段258號",
+            go: { mode: "car", min: 21, note: "順路往清水地熱" },
+            cuisine: "宜蘭小吃・午餐", dish: "卜肉", budget: "依點餐", hours: "三星路七段258號" },
+          { id: "d2-qingshui", time: "15:00", type: "sight", name: "清水地熱公園", map: "清水地熱公園",
+            go: { mode: "car", min: 15, note: "（範例）" },
+            stay: "15:00–16:00", info: "泡腳、煮蛋；停車 NT$50／車", note: "假日可能在清水橋口總量管制，排太長就放棄" },
           { id: "d2-luodong", time: "17:30", type: "food", name: "羅東夜市", map: "羅東夜市",
             go: { mode: "car", min: 30, walk: 8, note: "（範例）" },
             cuisine: "夜市小吃", dish: "小吃自由吃", budget: "自由吃",
             booking: "不需訂位；早點到比較好停車", hours: "晚餐吃夜市" },
           { id: "d2-party", time: "20:00", type: "party", name: "聖誕派對之夜", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             go: { mode: "car", min: 30, note: "回沐沐林（範例）" },
-            info: "回沐沐林", note: "Dress code：紅・綠・白，或穿聖誕毛衣、戴聖誕帽" }
-        ],
+            info: "回沐沐林", note: "Dress code：紅・綠・白＋聖誕帽" }
+        ]
       }
     },
     {
-      date: "2026-12-27", dow: "日", title: "慢步調・光影・回台北", stay: "mumulin",
-      weather: { icon: "cloud", hi: 19, lo: 15, rain: 40 },
+      date: "2026-12-27", dow: "日", title: "早午餐・回台北・耶誕散步", stay: "mumulin",
+      weather: { icon: "cloud", hi: 17, lo: 13, rain: null, desc: "多雲" },
       plans: {
         sunny: [
           { id: "d3-checkout", time: "11:00", type: "stay", name: "沐沐林退房", map: "MUMULIN 沐沐林 宜蘭礁溪 Villa",
             info: "退房 11:00", note: "收好行李、確認東西沒落下" },
           { id: "d3-blossom", time: "11:15", type: "food", name: "蒔花咖啡", map: "蒔花咖啡 DailyBlossom Cafe 礁溪",
             go: { mode: "car", min: 10, note: "（範例）" },
-            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡（約 1.5 小時）", budget: "依點餐；只收現金",
-            booking: "出發前確認是否需訂位", hours: "礁溪鄉十六結路23之17號", note: "田園中的白色建築，適合拍照" },
-          { id: "d3-zhongxing", time: "13:00", type: "sight", name: "中興文化創意園區", map: "中興文化創意園區",
-            go: { mode: "car", min: 30, note: "到五結（範例）" },
-            stay: "約 1–1.5 小時", info: "免費；2026 映像節《追光》：有料倉庫 10 件光影作品（10:00–18:00）、南榕廣場裝置《想像力》",
-            note: "12 公尺聖誕樹 17:00 才亮燈，下午看不到亮燈版" },
-          { id: "d3-hwy", time: "14:30", type: "base", name: "羅東上國五回台北", note: "避開週日最塞時段",
-            go: { mode: "car", min: 10, note: "到羅東交流道（範例）" } },
-          { id: "d3-home", time: "16:30", type: "base", name: "抵達台北", note: "約 16:30–17:00 到",
-            go: { mode: "car", min: 120, note: "國道 5 號" } }
+            cuisine: "摩洛哥殖民風咖啡廳・早午餐", dish: "早午餐、手沖咖啡", budget: "依點餐；只收現金",
+            hours: "礁溪鄉十六結路23之17號", note: "田園中的白色建築，適合拍照" },
+          { id: "d3-hwy", time: "12:45", type: "base", name: "上國道 5 號回台北",
+            go: { mode: "car", min: 10, note: "到礁溪交流道（範例）" } },
+          { id: "d3-home", time: "14:00", type: "base", name: "抵達台北",
+            go: { mode: "car", min: 75, note: "國道 5 號" } },
+          { id: "d3-huashan", time: "下午", type: "sight", name: "華山冬日森之集", map: "華山1914文化創意產業園區",
+            stay: "看體力決定", info: "12/27 最後一天，開到 20:00" },
+          { id: "d3-xinyi", time: "傍晚", type: "food", name: "信義區耶誕樹＋晚餐", map: "信義區 耶誕樹",
+            cuisine: "晚餐（未定）", budget: "依點餐", note: "看體力決定" }
         ]
       }
     }
   ],
   costs: [
     ["天下第一窯烤雞", "招牌窯烤雞＋熱炒", "約 500", "約 2,500"],
-    ["礁溪市區午餐點心", "冬粉、蔥油餅、花生捲冰淇淋、奶凍捲", "約 160", "約 800"],
-    ["遛遛三星", "門票 250＋狐狸村 399", "649", "3,245"],
-    ["宜蘭忍者村", "假日票", "220", "1,100"],
-    ["噶瑪蘭酒廠", "參觀免費・品飲 3 款 800 元（自選）", "0", "0"],
-    ["清水地熱", "免門票・停車 50 元／車・食材另計", "—", "50"],
-    ["中興文化創意園區", "免費", "0", "0"],
+    ["蘭陽動植物王國", "門票（飼料另購 50 元）", "280", "1,400"],
+    ["噶瑪蘭酒廠", "入園門票，可折抵消費；DIY 1,800 元／300ml（自選）", "200", "1,000"],
+    ["清水地熱", "停車 50 元／車・食材另計", "—", "50"],
     ["九號咖啡・蒔花咖啡", "依點餐", "約 1,000", "約 5,000"],
-    ["羅東夜市", "小吃自由吃", "—", "—"]
+    ["礁溪午餐・福美卜肉・羅東夜市", "依點餐", "—", "—"]
   ],
-  costTotal: ["約 2,539", "約 12,695"],
-  bookings: "要預約：天下第一窯烤雞 03-928-9577（12/25 17:30，5 人）・狐狸村線上預約 12/26 中午場・蒔花咖啡／九號咖啡確認是否需訂位",
-  tips: ["聖誕派對服裝別忘了（紅・綠・白）"]   // 固定提醒；天氣相關提醒會依預報自動產生
-};</script>
+  costTotal: ["約 1,990", "約 9,950"],
+  bookings: "不需預約：天下第一窯烤雞現場候位；噶瑪蘭 DIY 現場報名繳費（11:10 場額滿改 13:10 場）",
+  tips: ["桌遊記得帶《我是大老闆》", "聖誕派對服裝別忘了（紅・綠・白＋聖誕帽）"]   // 固定提醒；天氣相關提醒會依預報自動產生
+};
+</script>
 <style>
 /* VOICE  日系旅遊手帳：溫柔、清爽，帶一點聖誕的金與紅
    IDEA   一本攤開的旅行手帳：紙膠帶標題、日期印章、時間軸頁
@@ -436,15 +434,19 @@ const md = date => { const [, m, d] = date.split('-'); return `${+m}/${+d}`; };
 
 /* ---------- 天氣 ---------- */
 const live = {}; let liveSrc = '';
+const rt = w => w.rain != null ? `降雨 ${w.rain}%` : (w.desc || '');
+const tt = w => w.hi != null && w.lo != null ? `${w.hi}°/${w.lo}°` : (w.feel || '—');
 function outfit(w) {
+  if (w.hi == null) return w.rain >= 50 ? '帶折傘、穿防水鞋' : '帶件保暖外套';
   let s = w.hi <= 16 ? '厚外套＋毛衣，注意保暖' : w.hi <= 21 ? '長袖＋防風外套' : '薄長袖，早晚加件外套';
   if (w.rain >= 50) s += '；帶折傘、穿防水鞋'; else if (w.rain >= 30) s += '；包包放把折傘';
   return s;
 }
 function wx(i) {
   const base = D.days[i].weather, l = live[D.days[i].date];
-  const w = l ? { ...base, ...l, sample: false } : { ...base };
+  const w = l ? { ...base, ...l, feel: null, outfit: null, note: null, desc: null } : { ...base };
   w.outfit = w.outfit || outfit(w);
+  if (w.note) w.outfit += `（${w.note}）`;
   return w;
 }
 function codeIcon(c) { return c >= 51 ? 'rain' : c >= 2 ? 'cloud' : 'sun'; }
@@ -475,7 +477,10 @@ function weatherTips() {
   if (wet.length) out.push(wet.map(x => md(x.d.date)).join('、') + ' 降雨機率偏高（' + wet.map(x => x.w.rain + '%').join('、') + '），帶傘、穿防水鞋');
   else if (ws.some(x => x.w.rain >= 30)) out.push('可能有短暫陣雨，包包放把折傘');
   else out.push('這幾天降雨機率低，適合拍照');
-  const lo = Math.min(...ws.map(x => x.w.lo)), hi = Math.max(...ws.map(x => x.w.hi));
+  const t = ws.filter(x => x.w.hi != null && x.w.lo != null);
+  ws.filter(x => x.w.note).forEach(x => out.push(`${md(x.d.date)} ${x.w.note}，注意保暖`));
+  ws.filter(x => x.w.feel).forEach(x => out.push(`${md(x.d.date)} ${x.w.feel}，穿暖一點`));
+  const lo = Math.min(...t.map(x => x.w.lo)), hi = Math.max(...t.map(x => x.w.hi));
   if (lo <= 14) out.push(`晚上偏冷（最低 ${lo}°C），夜市、泡腳記得加外套`);
   else if (hi >= 24) out.push(`白天偏暖（最高 ${hi}°C），穿好穿脫的薄外套`);
   else out.push(`氣溫約 ${lo}–${hi}°C，長袖加一件外套`);
@@ -527,7 +532,7 @@ function renderOverview() {
     c.innerHTML = `<p class="msg">旅程圓滿結束</p><div class="next">謝謝一起出遊的大家，明年見！</div>`;
   }
   $('#wx3').innerHTML = D.days.map((d, i) => { const w = wx(i); return `<div class="card"><div class="d">${esc(md(d.date))}（${esc(d.dow)}）</div>
-    <svg aria-hidden="true"><use href="#i-${esc(w.icon)}"/></svg><div class="t">${w.hi}° / ${w.lo}°</div><div class="r">降雨 ${w.rain}%</div></div>`; }).join('');
+    <svg aria-hidden="true"><use href="#i-${esc(w.icon)}"/></svg><div class="t">${esc(tt(w))}</div><div class="r">${esc(rt(w))}</div></div>`; }).join('');
   $('#wxsrc').textContent = liveSrc ? `天氣來源：${liveSrc}` : '出發前約兩週內會自動更新為最新預報（需連網）。';
   const st = D.stays[0];
   $('#facts').innerHTML = [
@@ -563,11 +568,11 @@ function renderDays(anim) {
   $('#rainnote').textContent = day.rainNote || ''; $('#rainnote').hidden = !day.rainNote;
   $('#sum').innerHTML = `<div class="card"><button class="sum-row" id="sumbtn" aria-expanded="${ui.open}" aria-controls="summore">
       <svg class="w" aria-hidden="true"><use href="#i-${esc(w.icon)}"/></svg>
-      <span class="t">${w.hi}°/${w.lo}° 降雨 ${w.rain}%</span><span class="h">｜${esc(st.name)}</span>
+      <span class="t">${esc(tt(w))} ${esc(rt(w))}</span><span class="h">｜${esc(st.name)}</span>
       <svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
     <div class="sum-more" id="summore" ${ui.open ? '' : 'hidden'}>
       <p><span class="k">穿搭建議</span>${esc(w.outfit)}</p>
-      <p><span class="k">今晚住宿</span>${esc(st.name)}<br>${esc(st.address)}</p>
+      <p><span class="k">${i === D.days.length - 1 ? '今天退房' : '今晚住宿'}</span>${esc(st.name)}<br>${esc(st.address)}</p>
       <p><a class="mapbtn" href="${mapUrl(st.map || st.address)}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Google 地圖</a></p>
     </div></div>`;
   const nDone = items.filter(it => done[it.id]).length;
